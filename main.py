@@ -5,7 +5,7 @@ from lark.visitors import Interpreter
 class GLSL(Interpreter):
     def __init__(self) -> None:
         super().__init__()
-        self.last = 0
+        self.last = -1
         self.types = {
             'u16': 'ushort',
             'int': 'int',
@@ -15,7 +15,7 @@ class GLSL(Interpreter):
         return self.types[name]
 
     def enum(self, tree):
-        self.last = 0
+        self.last = -1
         match tree.children:
             case [name, fields]:
                 print(f'// enum {name}')
