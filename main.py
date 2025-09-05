@@ -2,13 +2,6 @@
 from lark import Lark
 from lark.visitors import Interpreter
 
-parser = Lark.open('cppdata.lark')
-
-with open('input.cpp') as f:
-    ast = parser.parse(f.read())
-
-    
-
 class GLSL(Interpreter):
     def __init__(self) -> None:
         super().__init__()
@@ -44,4 +37,13 @@ class GLSL(Interpreter):
                 self.last = int(value)
                 print(f'const {self.type} {name} = {self.last};')
 
-GLSL().visit(ast)
+def main() -> None:
+    parser = Lark.open('cppdata.lark')
+
+    with open('input.cpp') as f:
+        ast = parser.parse(f.read())
+
+    GLSL().visit(ast)
+
+if __name__ == '__main__':
+    main()
