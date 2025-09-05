@@ -1,6 +1,7 @@
 
 from lark import Lark
 from lark.visitors import Interpreter
+from contextlib import redirect_stdout
 
 class GLSL(Interpreter):
     def __init__(self) -> None:
@@ -43,7 +44,9 @@ def main() -> None:
     with open('input.cpp') as f:
         ast = parser.parse(f.read())
 
-    GLSL().visit(ast)
+    with open('output.glsl', 'w') as f:
+        with redirect_stdout(f):
+            GLSL().visit(ast)
 
 if __name__ == '__main__':
     main()
