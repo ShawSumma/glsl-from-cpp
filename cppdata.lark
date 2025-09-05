@@ -1,0 +1,23 @@
+
+start: data*
+
+?data: enum
+
+enum: "enum" NAME (":" type)? "{" enum_fields "}" ";"
+
+enum_fields: enum_field ("," enum_field)* ","?
+
+enum_field: NAME ("=" expr)?
+
+?expr: INT
+
+?type: NAME
+
+INT: /[1-9][0-9]*|0/
+
+%import common.C_COMMENT
+%import common.CPP_COMMENT
+%import common.CNAME -> NAME
+%import common.WS -> SPACE
+
+%ignore SPACE | C_COMMENT | CPP_COMMENT
